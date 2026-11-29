@@ -1,5 +1,5 @@
 {
-  "fixtureKey": "PY-002-missing-file",
-  "variant": "defect-missing-file",
+  "fixtureKey": "PY-002-alt-valid",
+  "variant": "alt-valid",
   "projectId": "PY-002"
 }
