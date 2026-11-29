@@ -1,5 +1,5 @@
 {
-  "fixtureKey": "PY-002-good",
-  "variant": "correct",
+  "fixtureKey": "PY-002-bad-inventory",
+  "variant": "defect-inventory",
   "projectId": "PY-002"
 }
