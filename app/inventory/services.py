@@ -383,7 +383,7 @@ def stock_adjust(
     if not row:
         return False, "Product not found."
     if adj_type == "out" and row["prod_quantity"] < quantity:
-        return True, "ok"
+        return False, "Cannot reduce stock below zero."
     delta = quantity if adj_type == "in" else -quantity
     conn.execute(
         "UPDATE products SET prod_quantity = prod_quantity + ?, unallocated_quantity = unallocated_quantity + ? WHERE prod_id = ?",
