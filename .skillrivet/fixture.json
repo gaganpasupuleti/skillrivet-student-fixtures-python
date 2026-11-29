@@ -1,5 +1,5 @@
 {
-  "fixtureKey": "PY-002-corrected-bad",
-  "variant": "corrected-bad",
+  "fixtureKey": "PY-002-corrected-good",
+  "variant": "corrected-good",
   "projectId": "PY-002"
 }
