@@ -1,0 +1,25 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+{% if user_can_manage() %}
+<form method="post" class="sf-panel sf-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="warehouse_name">Warehouse name</label>
+  <input id="warehouse_name" name="warehouse_name" required>
+  <button type="submit" class="sf-btn sf-btn-primary">Add warehouse</button>
+</form>
+{% endif %}
+<div class="sf-panel">
+  {% if warehouses %}
+  <table class="sf-table">
+    <thead><tr><th>ID</th><th>Name</th></tr></thead>
+    <tbody>
+      {% for w in warehouses %}
+      <tr><td>{{ w.loc_id }}</td><td>{{ w.loc_name }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="sf-empty">No warehouses yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

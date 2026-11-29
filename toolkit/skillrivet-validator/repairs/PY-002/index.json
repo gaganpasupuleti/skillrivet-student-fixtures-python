@@ -1,0 +1,130 @@
+{
+  "repairs": [
+    {
+      "repairId": "REP-GLOBAL-001",
+      "relatedCheckIds": [
+        "PY002-ENV-001",
+        "JV009-ENV-001"
+      ],
+      "errorCategory": "environment",
+      "detectionCriteria": [
+        "python: command not found",
+        "'python' is not recognized"
+      ],
+      "possibleRootCauses": [
+        "Python not installed",
+        "Python not on PATH"
+      ],
+      "studentExplanation": "The setup script cannot find a Python interpreter.",
+      "diagnosticSteps": [
+        "Open a terminal and run: python --version",
+        "If that fails, install Python 3.10+ and re-open the terminal."
+      ],
+      "repairInstructions": [
+        "Install Python 3.10 or newer from python.org or your OS package manager.",
+        "Ensure 'Add python to PATH' is checked on Windows.",
+        "Re-run SETUP.bat from your project folder."
+      ],
+      "relevantFiles": [],
+      "verificationCommand": "python --version",
+      "escalationGuidance": "Contact instructor with screenshot of python --version output.",
+      "verificationStatus": "verified"
+    },
+    {
+      "repairId": "REP-GLOBAL-002",
+      "relatedCheckIds": [
+        "JV009-ENV-001",
+        "JV009-BUILD-001"
+      ],
+      "errorCategory": "environment",
+      "detectionCriteria": [
+        "JAVA_HOME",
+        "invalid target release: 17",
+        "unsupported class file major version"
+      ],
+      "possibleRootCauses": [
+        "JDK 17 not installed",
+        "Wrong JAVA_HOME pointing to JRE 8"
+      ],
+      "studentExplanation": "RetailFlow requires JDK 17 to compile Spring Boot 3.x code.",
+      "diagnosticSteps": [
+        "Run: java -version",
+        "Run: javac -version"
+      ],
+      "repairInstructions": [
+        "Install JDK 17.",
+        "Set JAVA_HOME to the JDK 17 home directory.",
+        "Re-run SETUP.bat."
+      ],
+      "relevantFiles": [],
+      "verificationCommand": "java -version",
+      "escalationGuidance": "Provide output of java -version and echo %JAVA_HOME%.",
+      "verificationStatus": "verified"
+    },
+    {
+      "repairId": "REP-GLOBAL-003",
+      "relatedCheckIds": [
+        "PY002-DEPS-001",
+        "JV009-DEPS-001"
+      ],
+      "errorCategory": "dependencies",
+      "detectionCriteria": [
+        "ModuleNotFoundError",
+        "No module named",
+        "Could not resolve dependencies",
+        "BUILD FAILURE"
+      ],
+      "possibleRootCauses": [
+        "Setup not completed",
+        "Network blocked during install",
+        "Wrong working directory"
+      ],
+      "repairInstructions": [
+        "Run SETUP.bat again from the package root (not inside .venv).",
+        "On Python: ensure .venv exists under app/.",
+        "On Java: run app\\mvnw.cmd -q dependency:resolve once."
+      ],
+      "studentExplanation": "Required libraries were not installed into the project environment.",
+      "diagnosticSteps": [
+        "Confirm SETUP.bat finished with exit code 0",
+        "Check you are in the folder that contains SETUP.bat"
+      ],
+      "relevantFiles": [
+        "SETUP.bat"
+      ],
+      "verificationCommand": "TEST.bat",
+      "escalationGuidance": "Attach last 40 lines of SETUP.bat output.",
+      "verificationStatus": "verified"
+    },
+    {
+      "repairId": "REP-PY002-001",
+      "relatedCheckIds": [
+        "PY002-RUN-001"
+      ],
+      "errorCategory": "runtime",
+      "detectionCriteria": [
+        "Address already in use",
+        "port 5002"
+      ],
+      "possibleRootCauses": [
+        "Previous StockFlow instance still running",
+        "Another app uses port 5002"
+      ],
+      "studentExplanation": "Only one process can listen on port 5002.",
+      "diagnosticSteps": [
+        "Run STOP.bat",
+        "Set FLASK_RUN_PORT=5003 in app/.env if 5002 is taken"
+      ],
+      "repairInstructions": [
+        "Run STOP.bat",
+        "Re-run START.bat"
+      ],
+      "relevantFiles": [
+        "app/.env.example"
+      ],
+      "verificationCommand": "curl http://127.0.0.1:5002/",
+      "escalationGuidance": "Document which process uses the port if STOP does not help.",
+      "verificationStatus": "verified"
+    }
+  ]
+}

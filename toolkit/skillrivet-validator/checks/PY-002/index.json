@@ -1,0 +1,294 @@
+{
+  "checks": [
+    {
+      "checkId": "PY002-ENV-001",
+      "projectId": "PY-002",
+      "learningPackageVersion": "1.0.0",
+      "milestoneId": "PY002-M02",
+      "category": "environment",
+      "description": "Python 3.10+ available",
+      "prerequisiteCheckIds": [],
+      "expectedBehavior": "python --version shows 3.10+",
+      "commandOrTestId": "python --version",
+      "expectedExitStatus": 0,
+      "timeoutSeconds": 15,
+      "relevantPaths": [
+        "app/inventory"
+      ],
+      "failureCategories": [
+        "environment",
+        "dependencies",
+        "runtime"
+      ],
+      "repairIds": [
+        "REP-GLOBAL-001",
+        "REP-GLOBAL-003",
+        "REP-PY002-001"
+      ],
+      "implementationStatus": "executable",
+      "suitableForPublicLocalValidation": true,
+      "suitableForTrustedFinalAssessment": false
+    },
+    {
+      "checkId": "PY002-FS-001",
+      "projectId": "PY-002",
+      "learningPackageVersion": "1.0.0",
+      "milestoneId": "PY002-M03",
+      "category": "file-structure",
+      "description": "Core package paths exist",
+      "prerequisiteCheckIds": [],
+      "expectedBehavior": "inventory/app.py and blueprints/ present",
+      "commandOrTestId": "",
+      "expectedExitStatus": 0,
+      "timeoutSeconds": 10,
+      "relevantPaths": [
+        "app/inventory"
+      ],
+      "failureCategories": [
+        "environment",
+        "dependencies",
+        "runtime"
+      ],
+      "repairIds": [
+        "REP-GLOBAL-001",
+        "REP-GLOBAL-003",
+        "REP-PY002-001"
+      ],
+      "implementationStatus": "executable",
+      "suitableForPublicLocalValidation": true,
+      "suitableForTrustedFinalAssessment": false
+    },
+    {
+      "checkId": "PY002-DEPS-001",
+      "projectId": "PY-002",
+      "learningPackageVersion": "1.0.0",
+      "milestoneId": "PY002-M04",
+      "category": "dependencies",
+      "description": "Editable install works",
+      "prerequisiteCheckIds": [],
+      "expectedBehavior": "pip install -e .[dev] succeeds",
+      "commandOrTestId": "scripts/test_windows.bat",
+      "expectedExitStatus": 0,
+      "timeoutSeconds": 600,
+      "relevantPaths": [
+        "app/inventory"
+      ],
+      "failureCategories": [
+        "environment",
+        "dependencies",
+        "runtime"
+      ],
+      "repairIds": [
+        "REP-GLOBAL-001",
+        "REP-GLOBAL-003",
+        "REP-PY002-001"
+      ],
+      "implementationStatus": "executable",
+      "suitableForPublicLocalValidation": true,
+      "suitableForTrustedFinalAssessment": true
+    },
+    {
+      "checkId": "PY002-CFG-001",
+      "projectId": "PY-002",
+      "learningPackageVersion": "1.0.0",
+      "milestoneId": "PY002-M05",
+      "category": "configuration",
+      "description": "Config loads",
+      "prerequisiteCheckIds": [],
+      "expectedBehavior": "create_app() without import error",
+      "commandOrTestId": "pytest tests/test_baseline_smoke.py -q",
+      "expectedExitStatus": 0,
+      "timeoutSeconds": 120,
+      "relevantPaths": [
+        "app/inventory"
+      ],
+      "failureCategories": [
+        "environment",
+        "dependencies",
+        "runtime"
+      ],
+      "repairIds": [
+        "REP-GLOBAL-001",
+        "REP-GLOBAL-003",
+        "REP-PY002-001"
+      ],
+      "implementationStatus": "executable",
+      "suitableForPublicLocalValidation": true,
+      "suitableForTrustedFinalAssessment": false
+    },
+    {
+      "checkId": "PY002-DB-001",
+      "projectId": "PY-002",
+      "learningPackageVersion": "1.0.0",
+      "milestoneId": "PY002-M06",
+      "category": "database",
+      "description": "SQLite initializes",
+      "prerequisiteCheckIds": [],
+      "expectedBehavior": "inventory.sqlite created on first run",
+      "commandOrTestId": "",
+      "expectedExitStatus": 0,
+      "timeoutSeconds": 30,
+      "relevantPaths": [
+        "app/inventory"
+      ],
+      "failureCategories": [
+        "environment",
+        "dependencies",
+        "runtime"
+      ],
+      "repairIds": [
+        "REP-GLOBAL-001",
+        "REP-GLOBAL-003",
+        "REP-PY002-001"
+      ],
+      "implementationStatus": "planned",
+      "suitableForPublicLocalValidation": true,
+      "suitableForTrustedFinalAssessment": false
+    },
+    {
+      "checkId": "PY002-BUILD-001",
+      "projectId": "PY-002",
+      "learningPackageVersion": "1.0.0",
+      "milestoneId": "PY002-M07",
+      "category": "compilation",
+      "description": "App factory imports",
+      "prerequisiteCheckIds": [],
+      "expectedBehavior": "No ImportError from inventory package",
+      "commandOrTestId": "pytest -q",
+      "expectedExitStatus": 0,
+      "timeoutSeconds": 180,
+      "relevantPaths": [
+        "app/inventory"
+      ],
+      "failureCategories": [
+        "environment",
+        "dependencies",
+        "runtime"
+      ],
+      "repairIds": [
+        "REP-GLOBAL-001",
+        "REP-GLOBAL-003",
+        "REP-PY002-001"
+      ],
+      "implementationStatus": "executable",
+      "suitableForPublicLocalValidation": true,
+      "suitableForTrustedFinalAssessment": true
+    },
+    {
+      "checkId": "PY002-AUTH-001",
+      "projectId": "PY-002",
+      "learningPackageVersion": "1.0.0",
+      "milestoneId": "PY002-M08",
+      "category": "authentication",
+      "description": "Login page requires credentials",
+      "prerequisiteCheckIds": [],
+      "expectedBehavior": "GET /login returns 200; POST wrong password fails",
+      "commandOrTestId": "",
+      "expectedExitStatus": 0,
+      "timeoutSeconds": 60,
+      "relevantPaths": [
+        "app/inventory"
+      ],
+      "failureCategories": [
+        "environment",
+        "dependencies",
+        "runtime"
+      ],
+      "repairIds": [
+        "REP-GLOBAL-001",
+        "REP-GLOBAL-003",
+        "REP-PY002-001"
+      ],
+      "implementationStatus": "planned",
+      "suitableForPublicLocalValidation": true,
+      "suitableForTrustedFinalAssessment": true
+    },
+    {
+      "checkId": "PY002-FUNC-001",
+      "projectId": "PY-002",
+      "learningPackageVersion": "1.0.0",
+      "milestoneId": "PY002-M09",
+      "category": "functional-behavior",
+      "description": "Catalog routes respond",
+      "prerequisiteCheckIds": [],
+      "expectedBehavior": "Authenticated user can open products list",
+      "commandOrTestId": "",
+      "expectedExitStatus": 0,
+      "timeoutSeconds": 60,
+      "relevantPaths": [
+        "app/inventory"
+      ],
+      "failureCategories": [
+        "environment",
+        "dependencies",
+        "runtime"
+      ],
+      "repairIds": [
+        "REP-GLOBAL-001",
+        "REP-GLOBAL-003",
+        "REP-PY002-001"
+      ],
+      "implementationStatus": "planned",
+      "suitableForPublicLocalValidation": true,
+      "suitableForTrustedFinalAssessment": true
+    },
+    {
+      "checkId": "PY002-TEST-001",
+      "projectId": "PY-002",
+      "learningPackageVersion": "1.0.0",
+      "milestoneId": "PY002-M14",
+      "category": "functional-behavior",
+      "description": "Full pytest suite",
+      "prerequisiteCheckIds": [],
+      "expectedBehavior": "12 tests pass",
+      "commandOrTestId": "scripts/test_windows.bat",
+      "expectedExitStatus": 0,
+      "timeoutSeconds": 600,
+      "relevantPaths": [
+        "app/inventory"
+      ],
+      "failureCategories": [
+        "environment",
+        "dependencies",
+        "runtime"
+      ],
+      "repairIds": [
+        "REP-GLOBAL-001",
+        "REP-GLOBAL-003",
+        "REP-PY002-001"
+      ],
+      "implementationStatus": "executable",
+      "suitableForPublicLocalValidation": true,
+      "suitableForTrustedFinalAssessment": true
+    },
+    {
+      "checkId": "PY002-RUN-001",
+      "projectId": "PY-002",
+      "learningPackageVersion": "1.0.0",
+      "milestoneId": "PY002-M15",
+      "category": "application-startup",
+      "description": "HTTP readiness",
+      "prerequisiteCheckIds": [],
+      "expectedBehavior": "GET / redirects or login when stopped auth",
+      "commandOrTestId": "http://127.0.0.1:5002/",
+      "expectedExitStatus": 0,
+      "timeoutSeconds": 120,
+      "relevantPaths": [
+        "app/inventory"
+      ],
+      "failureCategories": [
+        "environment",
+        "dependencies",
+        "runtime"
+      ],
+      "repairIds": [
+        "REP-GLOBAL-001",
+        "REP-GLOBAL-003",
+        "REP-PY002-001"
+      ],
+      "implementationStatus": "planned",
+      "suitableForPublicLocalValidation": true,
+      "suitableForTrustedFinalAssessment": true
+    }
+  ]
+}

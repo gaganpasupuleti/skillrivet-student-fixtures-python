@@ -1,0 +1,106 @@
+{
+  "manifestVersion": "1.0.0",
+  "projectId": "JV-009",
+  "applicationName": "RetailFlow",
+  "learningPackageVersion": "1.0.0",
+  "referenceApplicationCommit": "1ce549bb564a9ec197df934efd76f7f08ea02022",
+  "minimumDiskMbFree": 3072,
+  "minimumRamMb": 4096,
+  "requirements": [
+    {
+      "id": "REQ-OS-WIN",
+      "name": "Windows 10/11",
+      "category": "operating-system",
+      "mandatory": true,
+      "stage": "precheck",
+      "detector": "os-windows"
+    },
+    {
+      "id": "REQ-JDK-17",
+      "name": "JDK 17",
+      "category": "runtime",
+      "mandatory": true,
+      "stage": "setup",
+      "detector": "java-min",
+      "minVersion": "17",
+      "officialUrl": "https://adoptium.net/",
+      "wingetId": "EclipseAdoptium.Temurin.17.JDK",
+      "installGuidanceId": "INST-JDK17"
+    },
+    {
+      "id": "REQ-MVNWRAPPER",
+      "name": "Maven wrapper (app/mvnw.cmd)",
+      "category": "tooling",
+      "mandatory": true,
+      "stage": "setup",
+      "detector": "maven-wrapper",
+      "relativePath": "app/mvnw.cmd"
+    },
+    {
+      "id": "REQ-GIT",
+      "name": "Git",
+      "category": "tooling",
+      "mandatory": true,
+      "stage": "submission",
+      "detector": "git",
+      "wingetId": "Git.Git",
+      "installGuidanceId": "INST-GIT"
+    },
+    {
+      "id": "REQ-PY-PRECHECK",
+      "name": "Python 3.10+ (optional — for CHECK/SUBMIT toolkit)",
+      "category": "validator",
+      "mandatory": false,
+      "stage": "validation",
+      "detector": "python-min",
+      "minVersion": "3.10.0"
+    },
+    {
+      "id": "REQ-PORT-8080",
+      "name": "Port 8080 available",
+      "category": "network",
+      "mandatory": true,
+      "stage": "runtime",
+      "detector": "tcp-port-free",
+      "port": 8080
+    },
+    {
+      "id": "REQ-DB-H2",
+      "name": "H2 file database (embedded)",
+      "category": "database",
+      "mandatory": true,
+      "stage": "runtime",
+      "detector": "h2-embedded",
+      "notes": "Shipped with Spring Boot; file under app/data/ after first run."
+    },
+    {
+      "id": "REQ-NET-MAVEN",
+      "name": "Maven Central connectivity",
+      "category": "network",
+      "mandatory": true,
+      "stage": "setup",
+      "detector": "https-reach",
+      "url": "https://repo.maven.apache.org/maven2/"
+    }
+  ],
+  "installGuidance": [
+    {
+      "id": "INST-JDK17",
+      "title": "Install Temurin JDK 17",
+      "steps": [
+        "Download from https://adoptium.net/ or: winget install EclipseAdoptium.Temurin.17.JDK",
+        "Set JAVA_HOME if needed; verify: java -version"
+      ],
+      "requiresConfirmation": true
+    },
+    {
+      "id": "INST-GIT",
+      "title": "Install Git",
+      "steps": [
+        "winget install Git.Git",
+        "Verify: git --version"
+      ],
+      "requiresConfirmation": true
+    }
+  ]
+}

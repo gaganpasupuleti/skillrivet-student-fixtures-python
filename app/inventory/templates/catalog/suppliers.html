@@ -1,0 +1,32 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+{% if user_can_manage() %}
+<form method="post" class="sf-panel sf-form">
+  <h3>New supplier</h3>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="name">Company name</label>
+  <input id="name" name="name" required>
+  <label for="contact_email">Email</label>
+  <input id="contact_email" name="contact_email" type="email">
+  <label for="phone">Phone</label>
+  <input id="phone" name="phone">
+  <label for="address">Address</label>
+  <textarea id="address" name="address" rows="2"></textarea>
+  <button type="submit" class="sf-btn sf-btn-primary">Save supplier</button>
+</form>
+{% endif %}
+<div class="sf-panel">
+  {% if suppliers %}
+  <table class="sf-table">
+    <thead><tr><th>Name</th><th>Email</th><th>Phone</th></tr></thead>
+    <tbody>
+      {% for s in suppliers %}
+      <tr><td>{{ s.name }}</td><td>{{ s.contact_email or '—' }}</td><td>{{ s.phone or '—' }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="sf-empty">No suppliers on file.</p>
+  {% endif %}
+</div>
+{% endblock %}

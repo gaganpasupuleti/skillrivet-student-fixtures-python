@@ -1,0 +1,28 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+{% if user_can_manage() %}
+<form method="post" class="sf-panel sf-form">
+  <h3>New category</h3>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="name">Name</label>
+  <input id="name" name="name" required>
+  <label for="description">Description</label>
+  <textarea id="description" name="description" rows="2"></textarea>
+  <button type="submit" class="sf-btn sf-btn-primary">Create</button>
+</form>
+{% endif %}
+<div class="sf-panel">
+  {% if categories %}
+  <table class="sf-table">
+    <thead><tr><th>Name</th><th>Description</th></tr></thead>
+    <tbody>
+      {% for c in categories %}
+      <tr><td>{{ c.name }}</td><td>{{ c.description or '—' }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="sf-empty">No categories defined.</p>
+  {% endif %}
+</div>
+{% endblock %}

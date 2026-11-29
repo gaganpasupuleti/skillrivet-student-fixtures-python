@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["reportSchemaVersion", "projectId", "summary", "results"],
+  "properties": {
+    "reportSchemaVersion": { "const": "1.0.0" },
+    "precheckVersion": { "type": "string" },
+    "projectId": { "enum": ["PY-002", "JV-009"] },
+    "summary": {
+      "properties": {
+        "overallReadinessStatus": { "enum": ["ready", "partial", "not-ready", "blocked"] }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "properties": {
+          "requirementId": { "type": "string" },
+          "status": { "enum": ["PASS", "FAIL", "WARN", "SKIPPED", "NOT_APPLICABLE"] },
+          "mandatory": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

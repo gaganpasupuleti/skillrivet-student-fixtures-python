@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SkillRivetValidationReport",
+  "type": "object",
+  "required": [
+    "reportSchemaVersion",
+    "validatorVersion",
+    "reportId",
+    "projectId",
+    "learningPackageVersion",
+    "summary",
+    "results"
+  ],
+  "properties": {
+    "reportSchemaVersion": { "type": "string" },
+    "validatorVersion": { "type": "string" },
+    "reportId": { "type": "string" },
+    "projectId": { "enum": ["PY-002", "JV-009"] },
+    "learningPackageVersion": { "type": "string" },
+    "summary": {
+      "type": "object",
+      "required": ["overallLocalStatus", "PASS", "FAIL"],
+      "properties": {
+        "overallLocalStatus": { "enum": ["pass", "fail", "incomplete"] },
+        "PASS": { "type": "integer" },
+        "FAIL": { "type": "integer" },
+        "BLOCKED": { "type": "integer" },
+        "SKIPPED": { "type": "integer" },
+        "NOT_IMPLEMENTED": { "type": "integer" }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["checkId", "status"],
+        "properties": {
+          "checkId": { "type": "string" },
+          "status": {
+            "enum": ["PASS", "FAIL", "BLOCKED", "SKIPPED", "NOT_IMPLEMENTED"]
+          }
+        }
+      }
+    }
+  }
+}

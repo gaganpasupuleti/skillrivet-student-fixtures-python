@@ -1,0 +1,133 @@
+{
+  "projectId": "PY-002",
+  "projectName": "StockFlow: Smart Inventory Management",
+  "course": "Python Full Stack Development",
+  "learningPackageVersion": "1.0.0",
+  "applicationCommitSha": "fc744c31bf447fcc709df551952322e198d2b357",
+  "applicationVersion": "1.0.0-stockflow",
+  "businessDescription": "StockFlow helps warehouse and retail teams track products, suppliers, stock movements, and low-stock signals in one Flask web application.",
+  "businessProblem": "Spreadsheet-based inventory leads to overselling, unknown stock levels, and poor visibility across warehouses.",
+  "targetUsers": [
+    "Inventory clerk",
+    "Warehouse manager",
+    "Operations admin"
+  ],
+  "technologyStack": {
+    "backend": [
+      "Python 3.10+",
+      "Flask 3",
+      "Flask-Login",
+      "Flask-WTF"
+    ],
+    "frontend": [
+      "Jinja2",
+      "Bootstrap 5",
+      "Chart.js (CDN in reports)"
+    ],
+    "database": [
+      "SQLite"
+    ],
+    "tooling": [
+      "pytest",
+      "flit"
+    ]
+  },
+  "prerequisiteKnowledge": [
+    "Python basics",
+    "HTML forms",
+    "SQL SELECT/INSERT",
+    "HTTP and cookies"
+  ],
+  "estimatedDifficulty": "Beginner (estimate)",
+  "estimatedDurationHours": {
+    "independent": 24,
+    "guided": 16,
+    "exploreOnly": 6,
+    "note": "Hours are instructional estimates, not guarantees."
+  },
+  "availableFeatures": [
+    "Session login with roles (admin/viewer)",
+    "Product catalog with categories and suppliers",
+    "Warehouse locations and stock movements",
+    "Stock in/out transactions with business rules",
+    "Dashboard metrics and reports",
+    "Legacy upstream routes preserved for tests",
+    "Demo seed command"
+  ],
+  "knownLimitations": [
+    "Chart.js loaded from CDN in reports (offline CDN blocks charts)",
+    "Windows scripts verified in factory; macOS/Linux helpers not re-verified in Phase 4",
+    "Development credentials in config defaults"
+  ],
+  "learningObjectives": [
+    "Structure a Flask app with blueprints and an application factory",
+    "Implement SQLite persistence and migration-style column adds",
+    "Apply Flask-Login authentication and role-based UI",
+    "Enforce inventory business rules in a service layer",
+    "Write pytest coverage for HTTP and domain rules"
+  ],
+  "supportedLearningModes": [
+    "independent",
+    "guided",
+    "ready-to-run"
+  ],
+  "milestoneIds": [
+    "PY002-M01",
+    "SYS-READINESS",
+    "PY002-M02",
+    "PY002-M03",
+    "PY002-M04",
+    "PY002-M05",
+    "PY002-M06",
+    "PY002-M07",
+    "PY002-M08",
+    "PY002-M09",
+    "PY002-M10",
+    "PY002-M11",
+    "PY002-M12",
+    "PY002-M13",
+    "PY002-M14",
+    "PY002-M15"
+  ],
+  "validationCheckIds": [
+    "PY002-ENV-001",
+    "PY002-FS-001",
+    "PY002-DEPS-001",
+    "PY002-CFG-001",
+    "PY002-DB-001",
+    "PY002-BUILD-001",
+    "PY002-AUTH-001",
+    "PY002-FUNC-001",
+    "PY002-TEST-001",
+    "PY002-RUN-001"
+  ],
+  "previewConfiguration": {
+    "previewManifest": "preview.json"
+  },
+  "supportedOperatingSystems": [
+    "Windows (verified)",
+    "macOS (scripts present, unverified)",
+    "Linux (scripts present, unverified)"
+  ],
+  "setupRequirements": [
+    "Python 3.10+",
+    "pip",
+    "Internet for initial pip install"
+  ],
+  "expectedStudentDeliverables": [
+    "Runnable Flask app matching acceptance criteria",
+    "Passing public validation checks",
+    "Git repository with meaningful commits",
+    "Short README describing setup"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "upstream": "gavindsouza/inventory-management-system"
+  },
+  "attribution": {
+    "upstreamUrl": "https://github.com/gavindsouza/inventory-management-system",
+    "upstreamCommit": "d29d07109bc56b46c55e6d035e1cd5a53aaed123",
+    "skillrivetRefurbishCommit": "fc744c31bf447fcc709df551952322e198d2b357",
+    "notice": "Preserve LICENSE in app/; SkillRivet learning content is separately authored."
+  }
+}

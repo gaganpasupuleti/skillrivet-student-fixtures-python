@@ -1,0 +1,13 @@
+{
+  "project_id": "PY-002",
+  "project_name": "Inventory Management",
+  "source_repository": "https://github.com/gavindsouza/inventory-management-system",
+  "source_branch": "main",
+  "source_commit": "d29d07109bc56b46c55e6d035e1cd5a53aaed123",
+  "license_file": "LICENSE",
+  "license": "MIT",
+  "license_verified": true,
+  "acquisition_date": "2026-11-29",
+  "import_method": "git archive HEAD",
+  "submodule_lfs_notes": []
+}

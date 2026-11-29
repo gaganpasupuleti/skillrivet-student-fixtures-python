@@ -1,0 +1,110 @@
+{
+  "manifestVersion": "1.0.0",
+  "projectId": "PY-002",
+  "applicationName": "StockFlow",
+  "learningPackageVersion": "1.0.0",
+  "referenceApplicationCommit": "fc744c31bf447fcc709df551952322e198d2b357",
+  "minimumDiskMbFree": 2048,
+  "minimumRamMb": 4096,
+  "requirements": [
+    {
+      "id": "REQ-OS-WIN",
+      "name": "Windows 10/11",
+      "category": "operating-system",
+      "mandatory": true,
+      "stage": "precheck",
+      "detector": "os-windows",
+      "installGuidanceId": "INST-OS"
+    },
+    {
+      "id": "REQ-PY-310",
+      "name": "Python 3.10+",
+      "category": "runtime",
+      "mandatory": true,
+      "stage": "setup",
+      "detector": "python-min",
+      "minVersion": "3.10.0",
+      "officialUrl": "https://www.python.org/downloads/",
+      "wingetId": "Python.Python.3.12",
+      "installGuidanceId": "INST-PYTHON"
+    },
+    {
+      "id": "REQ-PIP",
+      "name": "pip",
+      "category": "runtime",
+      "mandatory": true,
+      "stage": "setup",
+      "detector": "pip",
+      "installGuidanceId": "INST-PYTHON"
+    },
+    {
+      "id": "REQ-GIT",
+      "name": "Git",
+      "category": "tooling",
+      "mandatory": true,
+      "stage": "submission",
+      "detector": "git",
+      "officialUrl": "https://git-scm.com/download/win",
+      "wingetId": "Git.Git",
+      "installGuidanceId": "INST-GIT"
+    },
+    {
+      "id": "REQ-PRECHECK-PY",
+      "name": "Python for CHECK.bat (after SETUP)",
+      "category": "validator",
+      "mandatory": false,
+      "stage": "validation",
+      "detector": "python-min",
+      "minVersion": "3.10.0",
+      "notes": "PRECHECK runs without Python; local CHECK uses Python after venv."
+    },
+    {
+      "id": "REQ-PORT-5002",
+      "name": "Port 5002 available",
+      "category": "network",
+      "mandatory": true,
+      "stage": "runtime",
+      "detector": "tcp-port-free",
+      "port": 5002
+    },
+    {
+      "id": "REQ-DB-SQLITE",
+      "name": "SQLite (stdlib)",
+      "category": "database",
+      "mandatory": true,
+      "stage": "runtime",
+      "detector": "sqlite-bundled",
+      "notes": "Bundled with Python; no separate install."
+    },
+    {
+      "id": "REQ-NET-PIP",
+      "name": "PyPI connectivity",
+      "category": "network",
+      "mandatory": true,
+      "stage": "setup",
+      "detector": "https-reach",
+      "url": "https://pypi.org/"
+    }
+  ],
+  "installGuidance": [
+    {
+      "id": "INST-PYTHON",
+      "title": "Install Python 3.12",
+      "steps": [
+        "Download from https://www.python.org/downloads/ or run: winget install Python.Python.3.12",
+        "Enable 'Add python.exe to PATH' on the installer.",
+        "Open a new terminal and run: python --version"
+      ],
+      "requiresConfirmation": true
+    },
+    {
+      "id": "INST-GIT",
+      "title": "Install Git",
+      "steps": [
+        "Download from https://git-scm.com/download/win or: winget install Git.Git",
+        "Restart terminal; verify with: git --version"
+      ],
+      "requiresConfirmation": true
+    }
+  ]
+}

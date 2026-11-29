@@ -1,0 +1,35 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<form method="post" class="sf-panel sf-form">
+  <h3>Stock in / stock out</h3>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="prod_id">Product</label>
+  <select id="prod_id" name="prod_id" required>
+    {% for p in products %}<option value="{{ p.prod_id }}">{{ p.prod_name }} ({{ p.prod_quantity }} on hand)</option>{% endfor %}
+  </select>
+  <label for="adj_type">Type</label>
+  <select id="adj_type" name="adj_type">
+    <option value="in">Stock in</option>
+    <option value="out">Stock out</option>
+  </select>
+  <label for="quantity">Quantity</label>
+  <input id="quantity" name="quantity" type="number" min="1" required>
+  <label for="notes">Notes</label>
+  <input id="notes" name="notes">
+  <button type="submit" class="sf-btn sf-btn-primary">Record</button>
+</form>
+<div class="sf-panel">
+  {% if history %}
+  <table class="sf-table">
+    <thead><tr><th>Time</th><th>Product</th><th>Type</th><th>Qty</th><th>Notes</th></tr></thead>
+    <tbody>
+      {% for h in history %}
+      <tr><td>{{ h.created_at }}</td><td>{{ h.prod_name }}</td><td>{{ h.adj_type }}</td><td>{{ h.quantity }}</td><td>{{ h.notes or '—' }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="sf-empty">No stock adjustments recorded.</p>
+  {% endif %}
+</div>
+{% endblock %}

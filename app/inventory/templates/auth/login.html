@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — StockFlow</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='stockflow.css') }}">
+</head>
+<body>
+  <div class="sf-login-page">
+    <div class="sf-login-card">
+      <h1 style="margin-top:0">StockFlow</h1>
+      <p style="color:#64748b;font-size:0.9rem">Development demo — use credentials from <code>docs/SETUP.md</code>.</p>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="sf-flash sf-flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+      <form method="post" class="sf-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit" class="sf-btn sf-btn-primary">Sign in</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

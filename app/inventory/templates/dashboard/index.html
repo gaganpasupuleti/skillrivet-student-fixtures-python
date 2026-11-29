@@ -1,0 +1,114 @@
+{% extends "layouts/base.html" %}
+{% block extra_head %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-6K4JN5gl8TbUgqpCfyYxzhWn9xfGvbFmsfJnDeKCn4p6zrTL6uT6G6J3sUYM9+qJ" crossorigin="anonymous"></script>
+{% endblock %}
+{% block content %}
+<div class="sf-cards">
+  <div class="sf-card"><div class="label">Products</div><div class="value">{{ metrics.total_products }}</div></div>
+  <div class="sf-card"><div class="label">Total units</div><div class="value">{{ metrics.total_qty }}</div></div>
+  <div class="sf-card"><div class="label">Inventory value</div><div class="value">${{ "%.2f"|format(metrics.inventory_value) }}</div></div>
+  <div class="sf-card"><div class="label">Low stock</div><div class="value sf-badge-warn">{{ metrics.low_stock|length }}</div></div>
+  <div class="sf-card"><div class="label">Out of stock</div><div class="value sf-badge-danger">{{ metrics.out_of_stock|length }}</div></div>
+</div>
+
+<div class="sf-grid-2">
+  <div class="sf-panel">
+    <h3>Stock movement trend (14 days)</h3>
+    {% if metrics.movement_trend %}
+      <canvas id="movementChart" height="160" aria-label="Stock movements per day"></canvas>
+    {% else %}
+      <p class="sf-empty">No movement data in the last 14 days.</p>
+    {% endif %}
+  </div>
+  <div class="sf-panel">
+    <h3>Products by category</h3>
+    {% if metrics.category_dist %}
+      <canvas id="categoryChart" height="160" aria-label="Product count by category"></canvas>
+    {% else %}
+      <p class="sf-empty">Add products and categories to see distribution.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="sf-panel">
+  <h3>Inventory summary</h3>
+  {% if not metrics.summary %}
+    <h3 class="sf-empty font-weight-light">Summary not available yet</h3>
+  {% else %}
+    <table class="sf-table">
+      <thead>
+        <tr><th>Product</th><th>Unallocated</th><th>Total</th></tr>
+      </thead>
+      <tbody>
+        {% for row in metrics.summary %}
+        <tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</div>
+
+<div class="sf-grid-2">
+  <div class="sf-panel">
+    <h3>Low stock alerts</h3>
+    {% if metrics.low_stock %}
+      <table class="sf-table">
+        <thead><tr><th>Product</th><th>Qty</th><th>Reorder at</th></tr></thead>
+        <tbody>
+          {% for p in metrics.low_stock %}
+          <tr><td>{{ p["prod_name"] }}</td><td>{{ p["prod_quantity"] }}</td><td>{{ p["reorder_level"] }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="sf-empty">No low-stock items right now.</p>
+    {% endif %}
+  </div>
+  <div class="sf-panel">
+    <h3>Recent movements</h3>
+    {% if metrics.recent_logistics %}
+      <table class="sf-table">
+        <thead><tr><th>Time</th><th>Product</th><th>Qty</th><th>Route</th></tr></thead>
+        <tbody>
+          {% for t in metrics.recent_logistics %}
+          <tr>
+            <td>{{ t.trans_time }}</td>
+            <td>{{ t.prod_name }}</td>
+            <td>{{ t.prod_quantity }}</td>
+            <td>{{ t.from_name or '—' }} → {{ t.to_name or 'unallocated' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="sf-empty">No warehouse movements yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const movementData = {{ movement_chart|safe }};
+  const categoryData = {{ category_chart|safe }};
+  if (movementData.labels.length) {
+    new Chart(document.getElementById('movementChart'), {
+      type: 'line',
+      data: {
+        labels: movementData.labels,
+        datasets: [{ label: 'Movements', data: movementData.values, borderColor: '#0d9488', tension: 0.25 }]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+  }
+  if (categoryData.labels.length) {
+    new Chart(document.getElementById('categoryChart'), {
+      type: 'doughnut',
+      data: {
+        labels: categoryData.labels,
+        datasets: [{ data: categoryData.values, backgroundColor: ['#0d9488','#0f2744','#14b8a6','#64748b','#f59e0b'] }]
+      },
+      options: { responsive: true }
+    });
+  }
+</script>
+{% endblock %}

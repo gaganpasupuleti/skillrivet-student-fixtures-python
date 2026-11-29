@@ -1,0 +1,39 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<form method="post" class="sf-panel sf-form">
+  <h3>Record movement</h3>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="prod_name">Product</label>
+  <select id="prod_name" name="prod_name" required>
+    {% for p in products %}<option value="{{ p.prod_name }}">{{ p.prod_name }}</option>{% endfor %}
+  </select>
+  <label for="from_loc">From warehouse (blank = stock pool)</label>
+  <select id="from_loc" name="from_loc">
+    <option value="">—</option>
+    {% for l in locations %}<option value="{{ l.loc_name }}">{{ l.loc_name }}</option>{% endfor %}
+  </select>
+  <label for="to_loc">To warehouse (blank = return to unallocated)</label>
+  <select id="to_loc" name="to_loc">
+    <option value="">—</option>
+    {% for l in locations %}<option value="{{ l.loc_name }}">{{ l.loc_name }}</option>{% endfor %}
+  </select>
+  <label for="quantity">Quantity</label>
+  <input id="quantity" name="quantity" type="number" min="1" required>
+  <button type="submit" class="sf-btn sf-btn-primary">Submit movement</button>
+</form>
+<div class="sf-panel">
+  <h3>Movement ledger</h3>
+  {% if logistics %}
+  <table class="sf-table">
+    <thead><tr><th>ID</th><th>Product</th><th>From</th><th>To</th><th>Qty</th><th>Time</th></tr></thead>
+    <tbody>
+      {% for row in logistics %}
+      <tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] or '—' }}</td><td>{{ row[3] or '—' }}</td><td>{{ row[4] }}</td><td>{{ row[5] }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="sf-empty">Data not available yet</p>
+  {% endif %}
+</div>
+{% endblock %}

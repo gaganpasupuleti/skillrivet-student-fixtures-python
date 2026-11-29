@@ -1,0 +1,13 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+{% if user_can_manage() %}
+<form method="post" class="sf-panel sf-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="low_stock_default">Default low-stock threshold</label>
+  <input id="low_stock_default" name="low_stock_default" type="number" min="1" value="{{ low_stock_default }}">
+  <button type="submit" class="sf-btn sf-btn-primary">Save settings</button>
+</form>
+{% else %}
+<p class="sf-empty">Viewer accounts cannot change settings.</p>
+{% endif %}
+{% endblock %}
