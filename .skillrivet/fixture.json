@@ -1,5 +1,5 @@
 {
-  "fixtureKey": "PY-002-bad-auth",
-  "variant": "defect-auth",
+  "fixtureKey": "PY-002-missing-file",
+  "variant": "defect-missing-file",
   "projectId": "PY-002"
 }
