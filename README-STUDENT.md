@@ -1,1 +1,0 @@
-# Alternate valid layout notes
